@@ -65,36 +65,51 @@
                 <form id="finance-form">
                     <div class="form-grid">
                         <div class="form-group">
-                            <label for="age">Current Age</label>
-                            <input type="number" id="age" name="age" placeholder="e.g. 30" required>
+                            <label for="age">Current Age: <span id="age-val">30</span></label>
+                            <input type="range" id="age" name="age" min="5" max="100" value="30"
+                                oninput="updateVal('age')" required>
                         </div>
                         <div class="form-group">
-                            <label for="monthly_income">Monthly Income (₹)</label>
-                            <input type="number" id="monthly_income" name="monthly_income" placeholder="e.g. 50000"
-                                required>
+                            <label for="monthly_income">Monthly Income: ₹<span
+                                    id="monthly_income-val">50000</span></label>
+                            <input type="range" id="monthly_income" name="monthly_income" min="0" max="1000000"
+                                step="5000" value="50000" oninput="updateVal('monthly_income')" required>
                         </div>
                         <div class="form-group">
-                            <label for="monthly_expenses">Monthly Expenses (₹)</label>
-                            <input type="number" id="monthly_expenses" name="monthly_expenses" placeholder="e.g. 30000"
-                                required>
+                            <label for="monthly_expenses">Monthly Expenses: ₹<span
+                                    id="monthly_expenses-val">30000</span></label>
+                            <input type="range" id="monthly_expenses" name="monthly_expenses" min="0" max="500000"
+                                step="2000" value="30000" oninput="updateVal('monthly_expenses')" required>
                         </div>
                         <div class="form-group">
                             <label for="risk_appetite">Risk Appetite</label>
                             <select id="risk_appetite" name="risk_appetite" required>
-                                <option value="Conservative">Conservative</option>
-                                <option value="Moderate" selected>Moderate</option>
-                                <option value="Aggressive">Aggressive</option>
+                                <option value="Conservative">Conservative (Low Risk)</option>
+                                <option value="Moderate" selected>Moderate (Medium Risk)</option>
+                                <option value="Aggressive">Aggressive (High Risk)</option>
                             </select>
                         </div>
                         <div class="form-group full-width">
                             <label for="financial_goals">Primary Financial Goal</label>
-                            <input type="text" id="financial_goals" name="financial_goals"
-                                placeholder="e.g. Buying a house, Early retirement" required>
+                            <select id="financial_goals" name="financial_goals" required>
+                                <option value="" disabled selected>Select your goal</option>
+                                <option value="Buying a House">Buying a House</option>
+                                <option value="Early Retirement">Early Retirement</option>
+                                <option value="Wealth Creation">Wealth Creation</option>
+                                <option value="Children's Education">Children's Education</option>
+                                <option value="Debt Repayment">Debt Repayment</option>
+                                <option value="Emergency Fund">Building an Emergency Fund</option>
+                            </select>
                         </div>
                         <div class="form-group full-width">
                             <label for="investment_horizon">Investment Horizon</label>
-                            <input type="text" id="investment_horizon" name="investment_horizon"
-                                placeholder="e.g. 10 years, 25 years" required>
+                            <select id="investment_horizon" name="investment_horizon" required>
+                                <option value="" disabled selected>Select time period</option>
+                                <option value="Short Term (< 3 years)">Short Term (< 3 years)</option>
+                                <option value="Medium Term (3-7 years)">Medium Term (3-7 years)</option>
+                                <option value="Long Term (7-15 years)">Long Term (7-15 years)</option>
+                                <option value="Very Long Term (15+ years)">Very Long Term (15+ years)</option>
+                            </select>
                         </div>
                     </div>
                     <button type="submit" id="submit-btn" class="primary-btn">

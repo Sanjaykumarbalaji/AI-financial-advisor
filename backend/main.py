@@ -8,6 +8,7 @@ from typing import Dict
 from backend.models import UserProfile, FinancialResponse, User, UserInDB, Token, ChatRequest
 from backend.engine import FinancialAdvisorEngine
 from backend.auth import verify_password, get_password_hash, create_access_token
+from langchain_core.messages import HumanMessage, AIMessage
 import uvicorn
 
 app = FastAPI(title="AI Financial Advisor API")

@@ -1,5 +1,11 @@
 const API_URL = "/api"; // Prefix for API routes
 
+function updateVal(id) {
+    const el = document.getElementById(id);
+    const valEl = document.getElementById(`${id}-val`);
+    if (valEl) valEl.innerText = el.value;
+}
+
 let authToken = localStorage.getItem('auth_token');
 
 // Global Elements
