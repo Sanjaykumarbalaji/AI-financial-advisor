@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Financial Advisor | Smart RAG Insights</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div id="auth-overlay" class="auth-overlay">
+        <div class="glass-card auth-card">
+            <h2 class="font-outfit gradient-text" id="auth-title">Welcome Back</h2>
+            <div id="auth-forms">
+                <div id="login-form-div">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="login-username" placeholder="Enter username">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="login-password" placeholder="••••••••">
+                    </div>
+                    <button class="primary-btn" onclick="handleLogin()">Login</button>
+                    <p class="auth-toggle">Don't have an account? <span onclick="toggleAuth(false)">Sign Up</span></p>
+                </div>
+                <div id="signup-form-div" class="hidden">
+                    <div class="form-group">
+                        <label>Choose Username</label>
+                        <input type="text" id="signup-username" placeholder="Username">
+                    </div>
+                    <div class="form-group">
+                        <label>Choose Password</label>
+                        <input type="password" id="signup-password" placeholder="••••••••">
+                    </div>
+                    <button class="primary-btn" onclick="handleSignup()">Sign Up</button>
+                    <p class="auth-toggle">Already have an account? <span onclick="toggleAuth(true)">Login</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container hidden" id="main-content">
+        <header>
+            <div class="user-header">
+                <span id="user-display"></span>
+                <button class="logout-btn" onclick="handleLogout()">Logout</button>
+            </div>
+            <h1 class="font-outfit">AI Financial <span class="gradient-text">Advisor</span></h1>
+            <p>Personalized wealth strategies powered by Agentic RAG.</p>
+        </header>
+
+        <main>
+            <div class="glass-card" id="form-container">
+                <form id="finance-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="age">Current Age</label>
+                            <input type="number" id="age" name="age" placeholder="e.g. 30" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="monthly_income">Monthly Income (₹)</label>
+                            <input type="number" id="monthly_income" name="monthly_income" placeholder="e.g. 50000"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="monthly_expenses">Monthly Expenses (₹)</label>
+                            <input type="number" id="monthly_expenses" name="monthly_expenses" placeholder="e.g. 30000"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="risk_appetite">Risk Appetite</label>
+                            <select id="risk_appetite" name="risk_appetite" required>
+                                <option value="Conservative">Conservative</option>
+                                <option value="Moderate" selected>Moderate</option>
+                                <option value="Aggressive">Aggressive</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="financial_goals">Primary Financial Goal</label>
+                            <input type="text" id="financial_goals" name="financial_goals"
+                                placeholder="e.g. Buying a house, Early retirement" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="investment_horizon">Investment Horizon</label>
+                            <input type="text" id="investment_horizon" name="investment_horizon"
+                                placeholder="e.g. 10 years, 25 years" required>
+                        </div>
+                    </div>
+                    <button type="submit" id="submit-btn" class="primary-btn">
+                        <span>Generate Strategy</span>
+                        <div class="shimmer"></div>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Chatbot Widget -->
+            <div id="chat-widget" class="chat-widget hidden">
+                <div class="chat-header">
+                    <span class="font-outfit">Financial Assistant</span>
+                    <button class="close-chat" onclick="toggleChat()">×</button>
+                </div>
+                <div id="chat-history" class="chat-history">
+                    <div class="chat-msg ai">Hello! How can I help you with your financial plan?</div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Ask a question...">
+                    <button id="send-chat" onclick="sendChat()">Send</button>
+                </div>
+            </div>
+
+            <button id="chat-toggle" class="chat-toggle hidden" onclick="toggleChat()">
+                💬
+            </button>
+
+            <div id="loader" class="hidden">
+                <div class="spinner"></div>
+                <p>Analyzing your profile with our RAG engine...</p>
+            </div>
+
+            <div id="results-container" class="hidden">
+                <div class="glass-card result-card">
+                    <div class="result-header">
+                        <h2 class="font-outfit">Financial Snapshot</h2>
+                        <div id="res-snapshot" class="snapshot-text"></div>
+                    </div>
+
+                    <div class="result-grid">
+                        <div class="result-section">
+                            <h3>Key Insights</h3>
+                            <ul id="res-insights"></ul>
+                        </div>
+                        <div class="result-section">
+                            <h3>Recommendations</h3>
+                            <ul id="res-recommendations"></ul>
+                        </div>
+                        <div class="result-section">
+                            <h3>Risks to Consider</h3>
+                            <ul id="res-risks" class="risk-list"></ul>
+                        </div>
+                    </div>
+
+                    <div class="disclaimer-box">
+                        <strong>Disclaimer:</strong>
+                        <p id="res-disclaimer"></p>
+                    </div>
+
+                    <button class="secondary-btn" onclick="resetForm()">Start Over</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 AI Financial Advisor. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

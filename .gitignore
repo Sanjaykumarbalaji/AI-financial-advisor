@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.devcontainer/
+.vscode/
+data/
+node_modules/
+.DS_Store
+*.faiss
+*.pkl
