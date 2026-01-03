@@ -1,0 +1,26 @@
+# Indian Financial Advisory Knowledge Base
+
+## Investment Strategies
+1. Diversification: Spreading investments across various asset classes like Indian Equities (Nifty 50), Gold, and Real Estate.
+2. SIP (Systematic Investment Plan): Investing a fixed amount regularly in mutual funds, a popular Indian equivalent to dollar-cost averaging.
+3. Market Timing: Predicting market movements (Sensex/Nifty) is generally discouraged for long-term retail investors.
+
+## Indian Savings Schemes
+- Public Provident Fund (PPF): A long-term, tax-free savings scheme with a 15-year lock-in.
+- National Pension System (NPS): A voluntary retirement savings scheme.
+- Fixed Deposits (FD): Low-risk investment offered by Indian banks.
+
+## Risk Management
+- Conservative: 70-80% Debt (FD, Liquid Funds), 20% Equity.
+- Moderate: 50% Equity Mutual Funds, 50% Debt.
+- Aggressive: 80-90% Equity (Small-cap/Mid-cap exposure).
+
+## Tax Savings (Section 80C)
+- ELSS (Equity Linked Savings Scheme): Mutual funds that offer tax benefits.
+- Life Insurance Premiums: Deductible under Section 80C.
+
+## Emergency Fund
+- Maintain 6-12 months of expenses in a dedicated Savings Account or Liquid Fund, considering Indian economic cycles.
+
+## Compliance and Disclaimer
+- All information is for educational purposes for Indian residents. It does not constitute financial or tax advice. Consult a SEBI-registered financial advisor.
